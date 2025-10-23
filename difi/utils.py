@@ -32,14 +32,6 @@ def _checkColumnTypes(df, cols, column_mapping):
     None
     """
     error_text = ""
-    for col in cols:
-        value = column_mapping[col]
-        if not is_object_dtype(df[value].dtype):
-            error = "\n{1} column ('{0}') should have type string. " \
-                    "Please convert column using: \n" \
-                    "dataframe['{0}'] = dataframe['{0}'].astype(str)`\n"
-            error = error.format(value, col)
-            error_text += error
     
     if len(error_text) > 0:
         raise TypeError(error_text)
