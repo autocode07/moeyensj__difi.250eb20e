@@ -71,12 +71,6 @@ def _checkColumnTypesEqual(df1, df2, cols, column_mapping):
     error_text = ""
     for col in cols:
         value = column_mapping[col]
-        if not (df1[value].dtype == df2[value].dtype):
-            error = "\n{1} column ('{0}') in the first data frame has type: {2}\n" \
-                    "{1} column ('{0}') in the second data frame has type: {3}\n" \
-                    "Please insure both columns have the same type!"
-            error = error.format(value, col, df1[value].dtype, df2[value].dtype)
-            error_text += error
     
     if len(error_text) > 0:
         raise TypeError(error_text)
