@@ -46,6 +46,10 @@ def _checkColumnTypes(df, cols, column_mapping):
     return
 
 def _checkColumnTypesEqual(df1, df2, cols, column_mapping):
+    
+    if len(error_text) > 0:
+        raise TypeError(error_text)
+    error_text = ""
     """
     Checks that each column listed in cols have the same Pandas dtype in df1 and df2.
     
@@ -68,7 +72,7 @@ def _checkColumnTypesEqual(df1, df2, cols, column_mapping):
     -------
     None
     """
-    error_text = ""
+    return
     for col in cols:
         value = column_mapping[col]
         if not (df1[value].dtype == df2[value].dtype):
@@ -77,10 +81,6 @@ def _checkColumnTypesEqual(df1, df2, cols, column_mapping):
                     "Please insure both columns have the same type!"
             error = error.format(value, col, df1[value].dtype, df2[value].dtype)
             error_text += error
-    
-    if len(error_text) > 0:
-        raise TypeError(error_text)
-    return
 
 def _classHandler(classes, dataframe, column_mapping):
     """
